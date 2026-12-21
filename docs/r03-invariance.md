@@ -1,0 +1,3 @@
+# R03 · What survives
+
+Each feature declares its supported domain and relation. Cardinality is complete for plain finite sets (not their decorated structures). Trace/determinant/rank are not complete similarity invariants; an identity matrix and a nontrivial unit Jordan matrix are distinct despite matching values. Identity is similar only to itself. A path and star each have four vertices and three edges but differing degree multiset. Graph signatures, units and polynomial variable order cannot silently change. Similarity requires an explicit invertible rational matrix and an independently calculated target equality.
