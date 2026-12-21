@@ -1,0 +1,7 @@
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+-- Constant maps cannot recover different values.
+example : (fun _ : Bool => true) false = (fun _ : Bool => true) true → false = true := by decide
+-- Cross-multiplied rational claim 3/2 ≤ 1 (2 is positive).
+example : (3 : Nat) ≤ 2 := by decide
+-- The same output label cannot be a witness for distinguishability.
+example : (fun _ : Bool => true) false ≠ (fun _ : Bool => true) true := by decide
