@@ -1,0 +1,3 @@
+# R05 · Recovery, ambiguity and refusal
+
+Finite fibers are complete over the declared defined domain; undefined labels are returned, never classified as excluded observations. Rational linear systems use exact bounded elimination. A consistent full-column-rank system has one solution; a deficient consistent system has an affine fiber and explicit kernel witnesses; a zero row against a nonzero RHS witnesses inconsistency. A separate dot-product path checks the particular solution and every kernel vector. Combining exact observations stacks constraints only when widths match; the 12-row ceiling prevents unbounded work. No general or approximate inversion is asserted.
