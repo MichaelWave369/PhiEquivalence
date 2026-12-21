@@ -1,0 +1,158 @@
+{
+  "schema": "phiequivalence.sources.v1",
+  "mode": "READ_ONLY_INVENTORY",
+  "authority": "none",
+  "sources": [
+    {
+      "repository": "Altermath",
+      "revision": "9506ff78dec6e14b5006039b87cc34aba33d0bc9",
+      "paths": [
+        ".github/workflows/rm369-interop.yml",
+        "LICENSE",
+        "docs/RM369_E3_INTEROP.md",
+        "docs/verified-local-interop.md",
+        "research/relational-universe-20261124/phi_algebra_discovery.py",
+        "research/relational-universe-20261124/phi_algebra_results.json",
+        "scripts/interop-smoke.js",
+        "src/rm369-interop.mjs",
+        "src/verified-interop.js",
+        "tests/rm369-interop.test.mjs",
+        "tests/verified-interop.test.js"
+      ],
+      "license_file": "ab7e957095283034d16a9454081591d16f222263"
+    },
+    {
+      "repository": "PhiLemma",
+      "revision": "548a55cd24540b4b7741bd5e245c0e9b9923367d",
+      "paths": [
+        "LICENSE",
+        "examples/altermath.philem",
+        "examples/research.philem",
+        "philemma/algebra.py"
+      ],
+      "license_file": "127c143d3a8ad512ee2d1a967f4e03baf34f12c7"
+    },
+    {
+      "repository": "PhiGenesis",
+      "revision": "0ea4c24a3b0961fccf7d38cf2d8445e24df391bc",
+      "paths": [
+        "LICENSE"
+      ],
+      "license_file": "ab7e957095283034d16a9454081591d16f222263"
+    },
+    {
+      "repository": "PhiInfinitum",
+      "revision": "86b8844136c84a321ddad206a66f8fbc944fc5eb",
+      "paths": [],
+      "license_file": null
+    },
+    {
+      "repository": "Fibfinity369",
+      "revision": "32f34994b5d45f6fdb311466b1225ae5ca7e985e",
+      "paths": [
+        "LICENSE",
+        "docs/interop",
+        "docs/interop/candidate.md",
+        "examples/false-commutation.philem",
+        "examples/recurrence.philem",
+        "examples/unsupported.philem",
+        "fibfinity369/interop.py",
+        "schemas",
+        "schemas/claim-v1.json",
+        "tests/test_interop.py"
+      ],
+      "license_file": "127c143d3a8ad512ee2d1a967f4e03baf34f12c7"
+    },
+    {
+      "repository": "XiPhiOmega",
+      "revision": "6d9266b4d19ee69639f89c497e0ff741f84eeaf3",
+      "paths": [
+        ".github/workflows/emet-interop-e0.yml",
+        ".github/workflows/recurrence-interop-e0.yml",
+        "LICENSE",
+        "scripts/recurrence_interop_lab.py",
+        "scripts/verify_recurrence_interop.mjs",
+        "src/interop.mjs",
+        "src/interop.py",
+        "src/recurrence_interop.py",
+        "tests/interop-conformance.mjs",
+        "tests/interop_bridge.py",
+        "tests/test_recurrence_interop.py"
+      ],
+      "license_file": "127c143d3a8ad512ee2d1a967f4e03baf34f12c7"
+    },
+    {
+      "repository": "PhiField",
+      "revision": "c1d8d453c7cb3ae65fbcc2bed1236cc83dc69e90",
+      "paths": [],
+      "license_file": null
+    },
+    {
+      "repository": "NBGPocketMesh",
+      "revision": "7912d5bab40effb621906833f0ab83bad511018f",
+      "paths": [
+        ".github/workflows/council-interop-e1d.yml",
+        "LICENSE"
+      ],
+      "license_file": "127c143d3a8ad512ee2d1a967f4e03baf34f12c7"
+    },
+    {
+      "repository": "PhiMemory9",
+      "revision": "a5fad3c4c4e6e5c0f6225741daffbb1d91f8c13b",
+      "paths": [
+        "LICENSE"
+      ],
+      "license_file": "127c143d3a8ad512ee2d1a967f4e03baf34f12c7"
+    },
+    {
+      "repository": "PhiMadaPrime",
+      "revision": "c1fac41bdc6a3813e4da1bd86f7a0b3b1b92aef8",
+      "paths": [
+        "LICENSE",
+        "docs/r45-muse-interop.md",
+        "scripts/check-r45-muse-interop.mjs",
+        "src/verified-pipeline-muse-interop.jsx",
+        "src/verified-pipeline-muse-interop.mjs",
+        "tests/verified-pipeline-muse-interop.test.mjs"
+      ],
+      "license_file": "ab7e957095283034d16a9454081591d16f222263"
+    },
+    {
+      "repository": "SuperPhiVessel",
+      "revision": "74368e67fe59faecf42d1b9b6d752e9623981e10",
+      "paths": [
+        "LICENSE",
+        "interop",
+        "interop/r10-cli.mjs",
+        "interop/r10-signed-passport.mjs",
+        "interop/r10-signed-passport.node-check.mjs",
+        "interop/r11-cli.mjs",
+        "interop/r11-enrollment.mjs",
+        "interop/r11-enrollment.node-check.mjs",
+        "interop/r12-check.mjs",
+        "interop/r12-governance.mjs",
+        "interop/r12-governance.node-check.mjs",
+        "interop/r13-check.mjs",
+        "interop/r13-fixture.mjs",
+        "interop/r13-witness.mjs",
+        "interop/r13-witness.node-check.mjs",
+        "interop/skill-passport-verifier.mjs",
+        "interop/skill-passport-verifier.test.mjs",
+        "interop/verify-passport.mjs",
+        "packages/dlam-p2-v0.1/schemas",
+        "packages/dlam-p2-v0.1/schemas/sync-envelope.schema.json"
+      ],
+      "license_file": "ab7e957095283034d16a9454081591d16f222263"
+    },
+    {
+      "repository": "PhiStream",
+      "revision": "3dbffe98092bb17843c6ed3d4ff6b129c71a7436",
+      "paths": [
+        "LICENSE",
+        "phistream/mcp_unreal_schema_capture.py",
+        "tests/test_mcp_unreal_schema_capture.py"
+      ],
+      "license_file": "ab7e957095283034d16a9454081591d16f222263"
+    }
+  ]
+}
