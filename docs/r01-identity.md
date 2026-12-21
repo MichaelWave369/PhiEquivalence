@@ -1,0 +1,3 @@
+# R01 · Exact typed objects
+
+A semantic commitment binds type, explicit units and normalized value. A separate artifact commitment also binds identity and source. An integer is not a rational without an explicit conversion. Denominators are positive, rational fractions reduced, graph edges canonical within their directedness, and a polynomial binds ordered variables with rational coefficients. Matrices are nonempty and bounded; vector/matrix and finite graph structure are explicit. Unsupported loops and parallel edges are rejected. Hash agreement is evidence of exact encoding, not authenticity or a mathematical relationship independent of the domain.
