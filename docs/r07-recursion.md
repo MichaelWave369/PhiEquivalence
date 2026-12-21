@@ -1,0 +1,3 @@
+# R07 · Scoped finite assignment gluing
+
+Containment is a bounded forest. A separate dependency graph may share nodes; cycles are explicitly refused rather than causing an unbounded loop. A fixed scope returns the unique union of compatible coordinate assignments; any clash returns conflicting origins/values rather than a guessed global object. The cache binds exact ids, edges and local assignments and invalidates every dependent root upon change. The traversal and hash costs remain in a warm check: zero gluing work on a hit does not mean zero total work. This is a finite assignment lemma, not a general sheaf theorem or performance-optimal graph algorithm. LCA/routing are computed only for the documented containment tree, not inferred peer interoperability.
