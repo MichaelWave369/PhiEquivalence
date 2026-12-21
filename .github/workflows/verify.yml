@@ -21,3 +21,35 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -v
       - run: python -m phiequivalence capabilities
+
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact Lean and Mathlib obligations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --max-time 210 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o lean.tar.zst
+          echo '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          export PATH="$RUNNER_TEMP/lean-4.19.0-linux/bin:$PATH"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/eq-proof-cache"
+          mkdir -p "$XDG_CACHE_HOME"
+          cd "$GITHUB_WORKSPACE/formal"
+          lake env lean --version
+          git -C .lake/packages/proofwidgets fetch -q --depth=1 origin refs/tags/v0.0.57:refs/tags/v0.0.57
+          test "$(git -C .lake/packages/proofwidgets rev-list -n1 v0.0.57)" = c4919189477c3221e6a204008998b0d724f49904
+          lake exe cache get Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.Module.LinearMap.Basic
+          cd ..
+          bash scripts/run-formal.sh
+      - name: Pinned local PhiLemma fragment round trip
+        shell: bash
+        run: bash scripts/philemma_roundtrip.sh
