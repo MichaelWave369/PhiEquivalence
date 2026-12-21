@@ -53,3 +53,42 @@ jobs:
       - name: Pinned local PhiLemma fragment round trip
         shell: bash
         run: bash scripts/philemma_roundtrip.sh
+
+  observatory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '22.22.1'
+      - name: Exact fixture, package build and pinned Fibfinity contrast
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m phiequivalence benchmark > "$RUNNER_TEMP/fixtures.json"
+          cmp web/src/fixtures.json "$RUNNER_TEMP/fixtures.json"
+          bash scripts/fib_roundtrip.sh
+          npm --prefix web ci --ignore-scripts --no-audit --no-fund
+          npm --prefix web test
+          npm --prefix web run build
+      - name: Isolated Chromium observatory smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/eq-browser"
+          mkdir -p "$dir"
+          curl -fsSL --max-time 90 https://storage.googleapis.com/chrome-for-testing-public/143.0.7499.4/linux64/chrome-headless-shell-linux64.zip -o "$dir/browser.zip"
+          echo "a9a525cb3832d59a810f78f8ba6c5ed3592a6a488984627f5d827c2a365c8a5a  $dir/browser.zip" | sha256sum -c -
+          unzip -q "$dir/browser.zip" -d "$dir"
+          npm --prefix "$dir/tools" install playwright-core@1.57.0 --ignore-scripts --no-audit --no-fund
+          python -m http.server 18943 --bind 127.0.0.1 --directory web/dist > "$dir/http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:18943/ >/dev/null 2>&1 && break; sleep .2; done
+          PLAYWRIGHT_MODULE="$dir/tools/node_modules/playwright-core/index.mjs" CHROMIUM_EXECUTABLE="$dir/chrome-headless-shell-linux64/chrome-headless-shell" timeout 70 node scripts/browser_smoke.mjs
