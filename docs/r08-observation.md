@@ -1,0 +1,3 @@
+# R08 · Observation is not identity
+
+Finite observers are typed exact coordinates, recurrence-state coordinates, ordinal labels, or scalars. Missing evidence prevents positive equality; an observed difference can refute their conjunction even if another reading is missing. Empty agreement is labeled vacuous. Partition refinement is restricted to complete total exact observations on the same finite population. Minimum distinguishing subsets search in increasing size and return UNKNOWN on budget exhaustion or when no adequate total subset is available. Recurrence witnesses are exact typed fixtures unless a separately pinned local implementation is used.
