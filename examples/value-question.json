@@ -1,0 +1,1 @@
+{"assumptions":[],"budget":200,"id":"lab","options":{},"relation":"exact_value","schema":"phiequivalence.request.v1","source":{"id":"fixture","kind":"rational","schema":"phiequivalence.object.v1","source":"left","units":"unitless","value":"1/2"},"target":{"id":"fixture","kind":"rational","schema":"phiequivalence.object.v1","source":"right","units":"unitless","value":"1/2"}}
